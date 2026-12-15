@@ -1,6 +1,6 @@
 ---
 name: team-coordination
-description: Lead a team of agents as a deeplake primary agent - decide whether to split work, set up isolation (separate files, or git worktrees and branches for a shared repository), write tasks, choose flash or pro per agent, wait with notify, review, merge and test, clean up, and check status after a restart. Use when a project needs several agents, when spawning or coordinating agents, or when told to check the project status and continue. Not for one-person tasks.
+description: Lead a team of agents as a deeplake primary agent - decide whether to split work, set up isolation (separate files, or git worktrees and branches for a shared repository), write tasks, choose flash or pro and the effort per agent, wait with notify, review, merge and test, clean up, and check status after a restart. Use when a project needs several agents, when spawning or coordinating agents, or when told to check the project status and continue. Not for one-person tasks.
 metadata:
   platforms: linux, windows
   tags: team, agents, ask the owner, questions, spawn, delegate, coordinate, parallel work, primary agent, worktree, git worktree, branch, merge, contract, interface, report, notify, dismiss, project status, continue
@@ -68,6 +68,15 @@ starts there and relative paths resolve there; it does not need `cd`.
 - `pro` (default): design, tricky code, debugging, anything that needs judgement.
 
 When unsure, use flash for the agent and review its work yourself.
+
+`team spawn` also takes `effort`: how much the model thinks before each step. Thinking is billed
+as output, and on a pro agent it is most of the output.
+- `low`: the task is fully specified (a contract with the numbers, the files and the checks),
+  routine or mechanical. Good for a pro agent that executes a design you already made.
+- `high` (default): normal work.
+- `max`: hard reasoning where a mistake is costly (an architecture, a subtle bug). Rarely needed.
+
+A precise task at `low` usually beats a vague one at `high`.
 
 ## 5. Write the task
 
