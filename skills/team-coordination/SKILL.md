@@ -4,6 +4,7 @@ description: Lead a team of agents as a deeplake primary agent - decide whether 
 metadata:
   platforms: linux, windows
   tags: team, agents, spawn, delegate, coordinate, parallel work, primary agent, worktree, git worktree, branch, merge, contract, interface, report, notify, dismiss, project status, continue
+  requires-tools: team
   verified-linux: "no"
   verified-windows: "2026-12-15"
   sources: "git-worktree and git-merge documentation (git-scm.com, checked 2026-12-15); practices from deeplake test projects 2026-12-15 (research team of 4, code team of 3 with worktrees); live: deepseek-v4-pro primary loaded the skill, two flash workers in .worktrees, merged, tested, cleaned up (deeplake dl-engine live_code_team_with_worktrees, Windows 11)"
@@ -72,6 +73,9 @@ A task must stand alone: the agent sees nothing of your conversation. Include:
 4. **Facts it needs**: endpoints, versions, decisions already made, links to the contract.
 5. **Verification**: the commands that prove it works (tests, a smoke run, a check against the
    real service), and that it must run them.
+   **Acceptance criteria**: what "done" means in the owner's terms (prints without supports,
+   runs on Windows, under 1 s). Tell the agent to fix a failed criterion, or to ask `primary`
+   when the spec itself prevents meeting it, instead of reporting it as "inherent to the spec".
 6. **Report**: "When done, report to `primary` with `message`: what you did, the verification
    output, the commit hash (if any). If blocked, ask `primary` and end your turn."
 
@@ -102,6 +106,12 @@ Never wait with `sleep` loops or repeated `team list` calls.
    "run `git rebase main` in your worktree, fix the conflicts, re-run the tests, report".
 5. Run the full verification on the merged result. Then write the combined deliverable (summary,
    README) yourself.
+
+**Changing the contract mid-work:** edit and commit it on the main branch (`main` or `master`),
+then tell each affected agent to bring it in: "run `git merge master` in your worktree (fix
+conflicts), re-read docs/CONTRACT.md, then rework …". Never tell an agent to ignore its copy: the
+stale file stays on its branch and misleads it, especially after a compaction. For agents that
+already finished, fix their part yourself when small, or message them the change.
 
 ## 8. Git identity
 

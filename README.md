@@ -35,6 +35,7 @@ eval/queries.toml       # retrieval eval: realistic requests → expected skill
 | `platforms` | `linux, windows`; the skill is hidden on other OSes |
 | `requires-bins`, `requires-bins-linux`, `requires-bins-windows` | executables; `a\|b` = either |
 | `requires-env` | environment variables needed |
+| `requires-tools` | agent tools the skill needs (e.g. `team`); agents without them get no hint |
 | `verified-linux`, `verified-windows` | date tested on that OS, or `no` |
 | `sources` | official docs the skill is based on, with the date checked |
 

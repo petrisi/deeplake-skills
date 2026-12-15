@@ -29,11 +29,16 @@ latest versions from PyPI, install types, registration, full verification, troub
 
 ## How the server runs in deeplake
 
-`mcp.json` entry: stdio, absolute shim path, session lifetime:
+Register it in `mcp.json` (`deeplake mcp paths` shows where; servers go under `mcpServers`):
+stdio, absolute shim path, session lifetime. Check with `deeplake mcp servers`.
 
 ```json
-"build123d": { "command": "<abs path>/build123d-mcp", "lifetime": "session" }
+{ "mcpServers": {
+    "build123d": { "command": "<abs path>/build123d-mcp", "lifetime": "session" }
+} }
 ```
+
+If the file already exists, add the entry to its `mcpServers` object; keep the other servers.
 
 deeplake starts it at first approved use; the CAD state (Python namespace,
 `current_shape`, `show()` registry, snapshots) survives across separate
