@@ -3,7 +3,7 @@ name: team-coordination
 description: Lead a team of agents as a deeplake primary agent - decide whether to split work, set up isolation (separate files, or git worktrees and branches for a shared repository), write tasks, choose flash or pro per agent, wait with notify, review, merge and test, clean up, and check status after a restart. Use when a project needs several agents, when spawning or coordinating agents, or when told to check the project status and continue. Not for one-person tasks.
 metadata:
   platforms: linux, windows
-  tags: team, agents, spawn, delegate, coordinate, parallel work, primary agent, worktree, git worktree, branch, merge, contract, interface, report, notify, dismiss, project status, continue
+  tags: team, agents, ask the owner, questions, spawn, delegate, coordinate, parallel work, primary agent, worktree, git worktree, branch, merge, contract, interface, report, notify, dismiss, project status, continue
   requires-tools: team
   verified-linux: "no"
   verified-windows: "2026-12-15"
@@ -25,10 +25,16 @@ mostly one file. Two to five agents is the usual range; more agents means more t
 
 1. Inspect the folder and check the tools and services the work needs (runtimes, endpoints,
    credentials). Agents should not each rediscover a missing dependency.
-2. **Contract first.** When parts depend on each other (a GUI on a client, tests on an API), write
+2. **Ask the owner** with `ask` what only they can decide, before the contract: what exactly the
+   result is for and how it is used, hard constraints (sizes, budget, platform), and choices with
+   different outcomes. One form, up to 4 questions, each with your recommendation. Example for a
+   printed fixture: which parts it holds (measured sizes), whether it stays on or must come off,
+   printer and material. Do not ask what you can find out or sensibly default; state those
+   assumptions in the contract.
+3. **Contract first.** When parts depend on each other (a GUI on a client, tests on an API), write
    the shared interface down before spawning: a short `docs/<contract>.md` with names, signatures
    and behaviour, plus stubs. Every agent builds against it.
-3. Commit the scaffold, so every agent starts from the same state.
+4. Commit the scaffold, so every agent starts from the same state.
 
 ## 3. Isolation: who writes where
 
