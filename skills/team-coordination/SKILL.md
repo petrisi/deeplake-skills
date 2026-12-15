@@ -3,7 +3,7 @@ name: team-coordination
 description: Lead a team of agents as a deeplake primary agent - decide whether to split work, set up isolation (separate files, or git worktrees and branches for a shared repository), write tasks, choose flash or pro and the effort per agent, wait with notify, review, merge and test, clean up, and check status after a restart. Use when a project needs several agents, when spawning or coordinating agents, or when told to check the project status and continue. Not for one-person tasks.
 metadata:
   platforms: linux, windows
-  tags: team, agents, ask the owner, questions, spawn, delegate, coordinate, parallel work, primary agent, worktree, git worktree, branch, merge, contract, interface, report, notify, dismiss, project status, continue
+  tags: team, agents, ask the owner, questions, assumptions, requirements, priorities, spawn, delegate, coordinate, parallel work, primary agent, worktree, git worktree, branch, merge, contract, interface, report, notify, dismiss, project status, continue
   requires-tools: team
   verified-linux: "no"
   verified-windows: "2026-12-15"
@@ -25,12 +25,14 @@ mostly one file. Two to five agents is the usual range; more agents means more t
 
 1. Inspect the folder and check the tools and services the work needs (runtimes, endpoints,
    credentials). Agents should not each rediscover a missing dependency.
-2. **Ask the owner** with `ask` what only they can decide, before the contract: what exactly the
-   result is for and how it is used, hard constraints (sizes, budget, platform), and choices with
-   different outcomes. One form, up to 4 questions, each with your recommendation. Example for a
-   printed fixture: which parts it holds (measured sizes), whether it stays on or must come off,
-   printer and material. Do not ask what you can find out or sensibly default; state those
-   assumptions in the contract.
+2. **List your assumptions, then ask the owner.** Write down what you are assuming about the
+   result: what it is for and how it is used, hard constraints, the environment it must work in,
+   the quality bar, and anything the request leaves open. For each one, check two things: could
+   the owner answer differently, and would a wrong guess mean redoing work? If both, ask with
+   `ask` before the contract: one form, up to 4 questions, each with your recommendation. Find
+   out yourself what you can; decide the rest, and list those decisions under "Assumptions" in
+   the contract (or in your plan to the owner when there is none), so the owner can see and
+   correct them.
 3. **Contract first.** When parts depend on each other (a GUI on a client, tests on an API), write
    the shared interface down before spawning: a short `docs/<contract>.md` with names, signatures
    and behaviour, plus stubs. Every agent builds against it.
@@ -86,12 +88,19 @@ A task must stand alone: the agent sees nothing of your conversation. Include:
 2. **Where**: the folder or worktree and branch; the exact deliverable paths.
 3. **Boundaries**: the files it owns; "do not modify anything else"; which contract to follow.
 4. **Facts it needs**: endpoints, versions, decisions already made, links to the contract.
-5. **Verification**: the commands that prove it works (tests, a smoke run, a check against the
+5. **Priorities**: mark each requirement **must** (the owner asked for it, or other parts
+   depend on it) or **nice to have** (your own addition: polish, extras, defaults you chose).
+   The agent may drop or simplify a nice-to-have that proves costly, and says so in its report.
+6. **Verification**: the commands that prove it works (tests, a smoke run, a check against the
    real service), and that it must run them.
-   **Acceptance criteria**: what "done" means in the owner's terms (prints without supports,
-   runs on Windows, under 1 s). Tell the agent to fix a failed criterion, or to ask `primary`
-   when the spec itself prevents meeting it, instead of reporting it as "inherent to the spec".
-6. **Report**: "When done, report to `primary` with `message`: what you did, the verification
+   **Acceptance criteria**: what "done" means in the owner's terms (runs on Windows, the
+   existing tests pass, answers in under 1 s). Tell the agent to fix a failed criterion, or to ask
+   `primary` when the spec itself prevents meeting it, instead of reporting it as "inherent to
+   the spec".
+7. **When to ask**: "If something is unclear, if two requirements conflict, or if a must
+   requirement still fails after 2-3 different attempts, ask `primary` with `message` and end
+   your turn; do not keep trying."
+8. **Report**: "When done, report to `primary` with `message`: what you did, the verification
    output, the commit hash (if any). If blocked, ask `primary` and end your turn."
 
 ## 6. Wait without burning tokens
@@ -171,4 +180,6 @@ When the owner says "check the status and continue":
 - Two agents writing the same file.
 - Spawning for a task you could finish in a few steps.
 - Vague tasks ("work on the GUI"), and tasks without a verification step or a report.
+- Unmarked extras: an agent cannot tell your polish from the owner's requirement, and spends
+  as long on it.
 - Leaving worktrees, branches or idle agents behind.
