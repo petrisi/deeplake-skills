@@ -5,8 +5,8 @@ metadata:
   platforms: linux, windows
   tags: team, agents, spawn, delegate, coordinate, parallel work, primary agent, worktree, git worktree, branch, merge, contract, interface, report, notify, dismiss, project status, continue
   verified-linux: "no"
-  verified-windows: "no"
-  sources: "git-worktree and git-merge documentation (git-scm.com, checked 2026-12-15); practices from deeplake test projects 2026-12-15 (research team of 4, code team of 3 with worktrees)"
+  verified-windows: "2026-12-15"
+  sources: "git-worktree and git-merge documentation (git-scm.com, checked 2026-12-15); practices from deeplake test projects 2026-12-15 (research team of 4, code team of 3 with worktrees); live: deepseek-v4-pro primary loaded the skill, two flash workers in .worktrees, merged, tested, cleaned up (deeplake dl-engine live_code_team_with_worktrees, Windows 11)"
 ---
 
 # Leading a team of agents
