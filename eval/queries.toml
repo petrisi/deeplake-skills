@@ -609,3 +609,23 @@ expect = "team-coordination"
 [[case]]
 query = "merge the agents' branches and clean up the worktrees"
 expect = "team-coordination"
+
+# sculta
+[[case]]
+query = "make a low-poly table lamp as a glb asset with materials for my web game"
+expect = "sculta"
+[[case]]
+query = "install sculta and check it works"
+expect = "sculta"
+[[case]]
+query = "write a sculta-pipe script for a vase and render a preview png"
+expect = "sculta"
+[[case]]
+query = "quick mesh of a name plaque with raised text for printing, no python available"
+expect = "sculta"
+[[case]]
+query = "export the scene with all parts and colours to gltf"
+expect = "sculta"
+[[case]]
+query = "the sculta export only contains one of my parts"
+expect = "sculta"

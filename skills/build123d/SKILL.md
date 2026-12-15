@@ -2,7 +2,7 @@
 name: build123d
 description: Parametric CAD with build123d through the build123d-mcp MCP server - model parts (brackets, cases, enclosures), render views to PNG/SVG, measure, validate, export STL/STEP/3MF; install, upgrade and verify the server. Use for 3D modeling, mechanical parts, 3D-print design, CAD MCP work, or setting up and repairing build123d tooling. Not for slicing or printer control, 2D image editing, or general shell scripting.
 metadata:
-  tags: build123d, cad, mcp, opencascade, step, stl, 3d-printing, upgrade, install, uv
+  tags: build123d, cad, mcp, opencascade, step, stl, 3d-printing, fit, clearance, tolerance, upgrade, install, uv
   version: "1.0"
   sources: "PyPI JSON API (build123d 0.14.0, build123d-mcp 0.3.91, cadquery-ocp-novtk 8.0.1.1.0), build123d-mcp 0.3.91 source (server.py tool definitions, session.py helpers) and --help, github.com/pzfreo/build123d-mcp and github.com/gumyr/build123d releases; checked 2026-12-08"
   requires-bins: uv|pip
@@ -20,6 +20,9 @@ STEP/STL/3MF. Pre-1.0 with frequent releases. Typical parts: brackets, plates,
 enclosures, cases, 3D-print components. The MCP server is **build123d-mcp**
 (github.com/pzfreo/build123d-mcp). For deeplake MCP mechanics (approvals, trust,
 schemas) see the built-in skill `mcp`.
+
+For meshes without Python (3D prints, GLB assets with materials, quick shapes) where an
+exact STEP and true fillets are not needed, the `sculta` skill is lighter.
 
 **Not installed, out of date (upgrade), or broken? Read `references/install.md`** —
 latest versions from PyPI, install types, registration, full verification, troubleshooting.
