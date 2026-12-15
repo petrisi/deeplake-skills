@@ -592,3 +592,20 @@ expect = "build123d"
 [[case]]
 query = "check the python script that generates the netlist for errors"
 expect = "lint"
+
+# team-coordination
+[[case]]
+query = "form a team of agents that each work on their own area of the app"
+expect = "team-coordination"
+[[case]]
+query = "use git worktrees so the agents don't overwrite each other's work"
+expect = "team-coordination"
+[[case]]
+query = "check the project status and continue"
+expect = "team-coordination"
+[[case]]
+query = "split this research across several agents and combine their reports"
+expect = "team-coordination"
+[[case]]
+query = "merge the agents' branches and clean up the worktrees"
+expect = "team-coordination"

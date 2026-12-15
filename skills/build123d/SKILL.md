@@ -39,8 +39,7 @@ deeplake starts it at first approved use; the CAD state (Python namespace,
 
 The first call can be slow (kernel + worker startup; ~3 s on Linux, up to ~40 s on a
 cold Windows start). Pass `--timeout <s>` on every call that may be slow, e.g.
-`deeplake mcp call --timeout 600 build123d execute -` (default 120 s; deeplake 0.1.3 or later
-needed for a per-call --timeout on a session-held server, 0.1.2 kept the first call's).
+`deeplake mcp call --timeout 600 build123d execute -` (default 120 s).
 The server also limits user code to 120 s by itself (`--exec-timeout`; raise it with
 `"args": ["--exec-timeout", "600"]` in the mcp.json entry). A timed-out call keeps running
 in the server: the next call waits for it and then sees its result — check `session_state`
