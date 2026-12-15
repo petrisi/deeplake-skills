@@ -629,3 +629,23 @@ expect = "sculta"
 [[case]]
 query = "the sculta export only contains one of my parts"
 expect = "sculta"
+
+# fdm-design
+[[case]]
+query = "what wall thickness and hole clearance should the printed case have"
+expect = "fdm-design"
+[[case]]
+query = "how do I avoid supports on this part, it has overhangs and a horizontal hole"
+expect = "fdm-design"
+[[case]]
+query = "what hole size for an M3 heat-set insert"
+expect = "fdm-design"
+[[case]]
+query = "the printed lid is too tight, what clearance should mating parts have"
+expect = "fdm-design"
+[[case]]
+query = "which filament for a jig next to a spot welder, will PLA soften"
+expect = "fdm-design"
+[[case]]
+query = "review this bracket design for printability and strength"
+expect = "fdm-design"

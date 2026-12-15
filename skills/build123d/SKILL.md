@@ -22,7 +22,8 @@ enclosures, cases, 3D-print components. The MCP server is **build123d-mcp**
 schemas) see the built-in skill `mcp`.
 
 For meshes without Python (3D prints, GLB assets with materials, quick shapes) where an
-exact STEP and true fillets are not needed, the `sculta` skill is lighter.
+exact STEP and true fillets are not needed, the `sculta` skill is lighter. For parts that will be
+printed, load `fdm-design` too (orientation, walls, overhangs, fits, inserts).
 
 **Not installed, out of date (upgrade), or broken? Read `references/install.md`** —
 latest versions from PyPI, install types, registration, full verification, troubleshooting.

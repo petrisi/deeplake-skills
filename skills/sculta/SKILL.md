@@ -24,6 +24,8 @@ kernel is a **mesh**, not B-rep: no true fillets (only bevels), no sketches or c
 | Exact STEP for a machinist or CAD handover, true fillets, tight fits | **build123d** |
 | Measuring and editing an existing STEP file | **build123d** (Sculta imports only GLB/OBJ/STL) |
 
+For printed parts, load `fdm-design` too (orientation, walls, overhangs, fits, inserts).
+
 Sculta is young (v0.4.x, releases almost daily, GPL-3.0). Pin the version and re-check
 behaviour after an upgrade.
 
