@@ -2,7 +2,7 @@
 # references/common-keys.md run verbatim (each in a new pwsh), then their results and the claims
 # are checked. Changes the registry: run it on a test machine (snapshot first), elevated.
 #   pwsh tests/windows-registry/run-windows.ps1 [-Out <new folder>]
-# Writes HKCU\Software\MyApp (refuses to start if it exists) and test values QwenlakeRegTest*,
+# Writes HKCU\Software\MyApp (refuses to start if it exists) and test values DeeplakeRegTest*,
 # and changes the user PATH, which is saved first and restored with its type at the end.
 # Exit 0 = all passed.
 param([string]$Out = (Join-Path ([IO.Path]::GetTempPath()) "regskill-$PID"))
@@ -24,7 +24,7 @@ function Invoke-Block([string]$code) {
     $o = pwsh -NoProfile -NonInteractive -EncodedCommand $enc 2>&1 | Out-String
     return @{ out = $o; code = $LASTEXITCODE }
 }
-$T = 'HKCU:\Software\QwenlakeRegTest'
+$T = 'HKCU:\Software\DeeplakeRegTest'
 $envKey = Get-Item -LiteralPath 'HKCU:\Environment'
 $savedHasPath = $envKey.GetValueNames() -contains 'Path'
 if ($savedHasPath) { $savedPath = $envKey.GetValue('Path', '', 'DoNotExpandEnvironmentNames'); $savedKind = $envKey.GetValueKind('Path') }
@@ -84,16 +84,16 @@ try {
     Record "… in Windows PowerShell 5.1 too ($($o51) values left)" ("$o51".Trim() -eq '0')
     New-ItemProperty -LiteralPath $T -Name a -Value 1 -PropertyType DWord | Out-Null; New-Item -Path "$T\x\y" -Force | Out-Null
     Record 'New-Item -Force on a new deeper key leaves the existing parent alone' ((Get-Item -LiteralPath $T).ValueCount -eq 1)
-    reg add 'HKCU\Software\QwenlakeRegTest' /f | Out-Null
+    reg add 'HKCU\Software\DeeplakeRegTest' /f | Out-Null
     $names = (Get-Item -LiteralPath $T).GetValueNames()
     Record "reg add <existing key> /f keeps its values and adds an empty default value ($($names -join ',' -replace '^,|,$|^$', '(default)'))" (($names -contains 'a') -and ($names -contains '') -and (Get-Item -LiteralPath $T).GetValue('') -eq '')
     Set-ItemProperty -LiteralPath $T -Name d -Value 1 -Type DWord; Set-ItemProperty -LiteralPath $T -Name s -Value 'x'; Set-ItemProperty -LiteralPath $T -Name i -Value 1
     New-ItemProperty -LiteralPath $T -Name p -PropertyType ExpandString -Value '%USERPROFILE%\bin' -Force | Out-Null
     $gp = (Get-ItemProperty -LiteralPath $T).p; $raw = (Get-Item -LiteralPath $T).GetValue('p', $null, 'DoNotExpandEnvironmentNames')
     Record "REG_EXPAND_SZ: Get-ItemProperty expands ($gp), DoNotExpandEnvironmentNames keeps $raw" ($gp -eq "$env:USERPROFILE\bin" -and $raw -eq '%USERPROFILE%\bin')
-    New-ItemProperty -LiteralPath 'HKCU:\Environment' -Name QwenlakeRegTestVar -PropertyType ExpandString -Value '%USERPROFILE%\y' -Force | Out-Null
-    [Environment]::SetEnvironmentVariable('QwenlakeRegTestVar', '%USERPROFILE%\z', 'User'); $sk = (Get-Item -LiteralPath 'HKCU:\Environment').GetValueKind('QwenlakeRegTestVar')
-    [Environment]::SetEnvironmentVariable('QwenlakeRegTestVar', $null, 'User')
+    New-ItemProperty -LiteralPath 'HKCU:\Environment' -Name DeeplakeRegTestVar -PropertyType ExpandString -Value '%USERPROFILE%\y' -Force | Out-Null
+    [Environment]::SetEnvironmentVariable('DeeplakeRegTestVar', '%USERPROFILE%\z', 'User'); $sk = (Get-Item -LiteralPath 'HKCU:\Environment').GetValueKind('DeeplakeRegTestVar')
+    [Environment]::SetEnvironmentVariable('DeeplakeRegTestVar', $null, 'User')
     Record "SetEnvironmentVariable turns an existing REG_EXPAND_SZ with % into $sk" ($sk -eq 'String')
     $wild = @(Get-Item -Path 'Registry::HKEY_CLASSES_ROOT\*' -ErrorAction Ignore).Count; $lit = @(Get-Item -LiteralPath 'Registry::HKEY_CLASSES_ROOT\*').Count
     Record "HKCR\* as -Path matches $wild keys, as -LiteralPath $lit" ($wild -gt 1000 -and $lit -eq 1)
@@ -106,18 +106,18 @@ try {
     Set-Item -LiteralPath $T -Value 'def'
     Record 'default value: (default) / GetValue('''')' ((Get-ItemProperty -LiteralPath $T).'(default)' -eq 'def' -and (Get-Item -LiteralPath $T).GetValue('') -eq 'def')
     # reg.exe without /f: give it 5 s, then stop it
-    reg add 'HKCU\Software\QwenlakeRegTest' /v s /d x /f | Out-Null
+    reg add 'HKCU\Software\DeeplakeRegTest' /v s /d x /f | Out-Null
     $empty = "$Out\empty.txt"; Set-Content $empty -Value $null
-    foreach ($a in @('add HKCU\Software\QwenlakeRegTest /v s /d other', 'delete HKCU\Software\QwenlakeRegTest /v s')) {
+    foreach ($a in @('add HKCU\Software\DeeplakeRegTest /v s /d other', 'delete HKCU\Software\DeeplakeRegTest /v s')) {
         $p = Start-Process reg.exe -ArgumentList $a -RedirectStandardInput $empty -RedirectStandardOutput "$Out\reg-out.txt" -NoNewWindow -PassThru
         $done = $p.WaitForExit(5000); if (-not $done) { $p.Kill(); $p.WaitForExit() }
         $txt = (Get-Content "$Out\reg-out.txt" -TotalCount 1); Remove-Item -LiteralPath "$Out\reg-out.txt"
         Record "reg $($a.Split(' ')[0]) without /f, input from an empty file: still running after 5 s ($txt…)" (-not $done) "exited"
     }
     Record 'the value was not changed or deleted' ((Get-ItemPropertyValue -LiteralPath $T -Name s) -eq 'x')
-    $o = reg query 'HKCU\Software\QwenlakeRegTest' /v nosuch 2>&1; Record "reg query on a missing value: exit $LASTEXITCODE" ($LASTEXITCODE -eq 1)
+    $o = reg query 'HKCU\Software\DeeplakeRegTest' /v nosuch 2>&1; Record "reg query on a missing value: exit $LASTEXITCODE" ($LASTEXITCODE -eq 1)
     # .reg encodings and merge
-    $lines = @('Windows Registry Editor Version 5.00', '', '[HKEY_CURRENT_USER\Software\QwenlakeRegTest]')
+    $lines = @('Windows Registry Editor Version 5.00', '', '[HKEY_CURRENT_USER\Software\DeeplakeRegTest]')
     Set-Content "$Out\u8.reg" ($lines + '"u8"="Säätiö"'); reg import "$Out\u8.reg" 2>&1 | Out-Null; $c8 = $LASTEXITCODE
     Set-Content "$Out\u8bom.reg" -Encoding utf8BOM ($lines + '"u8bom"="Säätiö"'); reg import "$Out\u8bom.reg" 2>&1 | Out-Null; $cb8 = $LASTEXITCODE
     Set-Content "$Out\u16.reg" -Encoding unicode ($lines + '"u16"="Säätiö"' + '"s"=-' + '"n"=dword:00000010'); reg import "$Out\u16.reg" 2>&1 | Out-Null; $c16 = $LASTEXITCODE
@@ -125,22 +125,22 @@ try {
     Record ".reg UTF-8 no BOM: exit $c8, value '$($tp.u8)' (garbled)" ($c8 -eq 0 -and $tp.u8 -ne 'Säätiö' -and $tp.u8 -match 'Ã')
     Record ".reg UTF-8 with BOM: exit $cb8, nothing imported" ($cb8 -eq 1 -and $null -eq $tp.u8bom)
     Record ".reg UTF-16 (-Encoding unicode): exit $c16, Säätiö, '=-' deleted s, dword:00000010 = $($tp.n)" ($c16 -eq 0 -and $tp.u16 -eq 'Säätiö' -and $null -eq $tp.s -and $tp.n -eq 16)
-    reg export 'HKCU\Software\QwenlakeRegTest' "$Out\t.reg" /y | Out-Null; New-ItemProperty -LiteralPath $T -Name later -Value 'x' -Force | Out-Null
+    reg export 'HKCU\Software\DeeplakeRegTest' "$Out\t.reg" /y | Out-Null; New-ItemProperty -LiteralPath $T -Name later -Value 'x' -Force | Out-Null
     reg import "$Out\t.reg" 2>&1 | Out-Null
     Record 'reg import merges: a value added after the export stays' ($null -ne (Get-ItemProperty -LiteralPath $T).later)
     powershell.exe -NoProfile -Command "Set-Content '$Out\ps51.txt' 'ä'"
     Record "Windows PowerShell 5.1 Set-Content default: ANSI (ä = $([IO.File]::ReadAllBytes("$Out\ps51.txt")[0]))" ([IO.File]::ReadAllBytes("$Out\ps51.txt")[0] -eq 0xE4)
     # hive unload with handles open in this process
     Copy-Item C:\Users\Default\NTUSER.DAT "$Out\hive.dat"
-    reg load 'HKU\QwenlakeRegTestHive' "$Out\hive.dat" | Out-Null
-    $null = @(Get-ChildItem -LiteralPath 'Registry::HKEY_USERS\QwenlakeRegTestHive\Software')
-    reg unload 'HKU\QwenlakeRegTestHive' 2>&1 | Out-Null; $u1 = $LASTEXITCODE
+    reg load 'HKU\DeeplakeRegTestHive' "$Out\hive.dat" | Out-Null
+    $null = @(Get-ChildItem -LiteralPath 'Registry::HKEY_USERS\DeeplakeRegTestHive\Software')
+    reg unload 'HKU\DeeplakeRegTestHive' 2>&1 | Out-Null; $u1 = $LASTEXITCODE
     $tries = 0
-    do { $tries++; [gc]::Collect(); [gc]::WaitForPendingFinalizers(); Start-Sleep 2; reg unload 'HKU\QwenlakeRegTestHive' 2>&1 | Out-Null } while ($LASTEXITCODE -ne 0 -and $tries -lt 5)
-    Record "reg unload after Get-ChildItem: exit $u1; [gc]::Collect() + retry released it (try $tries)" ($u1 -eq 1 -and -not (Test-Path 'Registry::HKEY_USERS\QwenlakeRegTestHive'))
-    reg load 'HKU\QwenlakeRegTestHive' "$Out\hive.dat" | Out-Null
-    reg query 'HKU\QwenlakeRegTestHive\Software' | Out-Null; $null = pwsh -NoProfile -Command "@(Get-ChildItem -LiteralPath 'Registry::HKEY_USERS\QwenlakeRegTestHive\Software').Count"
-    reg unload 'HKU\QwenlakeRegTestHive' 2>&1 | Out-Null
+    do { $tries++; [gc]::Collect(); [gc]::WaitForPendingFinalizers(); Start-Sleep 2; reg unload 'HKU\DeeplakeRegTestHive' 2>&1 | Out-Null } while ($LASTEXITCODE -ne 0 -and $tries -lt 5)
+    Record "reg unload after Get-ChildItem: exit $u1; [gc]::Collect() + retry released it (try $tries)" ($u1 -eq 1 -and -not (Test-Path 'Registry::HKEY_USERS\DeeplakeRegTestHive'))
+    reg load 'HKU\DeeplakeRegTestHive' "$Out\hive.dat" | Out-Null
+    reg query 'HKU\DeeplakeRegTestHive\Software' | Out-Null; $null = pwsh -NoProfile -Command "@(Get-ChildItem -LiteralPath 'Registry::HKEY_USERS\DeeplakeRegTestHive\Software').Count"
+    reg unload 'HKU\DeeplakeRegTestHive' 2>&1 | Out-Null
     Record "reg query and a child pwsh leave nothing open: unload exit $LASTEXITCODE" ($LASTEXITCODE -eq 0)
     $cc = Get-Command Checkpoint-Computer -ErrorAction Ignore
     $wi = try { Checkpoint-Computer -Description x -WhatIf -ErrorAction Stop; 'accepted' } catch { $_.Exception.Message }
@@ -167,11 +167,11 @@ finally {
     else { Remove-ItemProperty -LiteralPath 'HKCU:\Environment' -Name Path -ErrorAction Ignore }
     $now = Get-Item -LiteralPath 'HKCU:\Environment'
     $restored = if ($savedHasPath) { $now.GetValueKind('Path') -eq $savedKind -and $now.GetValue('Path', '', 'DoNotExpandEnvironmentNames') -eq $savedPath } else { $now.GetValueNames() -notcontains 'Path' }
-    Remove-ItemProperty -LiteralPath 'HKCU:\Environment' -Name QwenlakeRegTestVar -ErrorAction Ignore
-    if (Test-Path 'Registry::HKEY_USERS\QwenlakeRegTestHive') { [gc]::Collect(); [gc]::WaitForPendingFinalizers(); reg unload 'HKU\QwenlakeRegTestHive' 2>&1 | Out-Null }
+    Remove-ItemProperty -LiteralPath 'HKCU:\Environment' -Name DeeplakeRegTestVar -ErrorAction Ignore
+    if (Test-Path 'Registry::HKEY_USERS\DeeplakeRegTestHive') { [gc]::Collect(); [gc]::WaitForPendingFinalizers(); reg unload 'HKU\DeeplakeRegTestHive' 2>&1 | Out-Null }
     if (Test-Path 'Registry::HKEY_USERS\DefaultUser') { reg unload 'HKU\DefaultUser' 2>&1 | Out-Null }
-    foreach ($fixed in 'HKCU:\Software\MyApp', 'HKCU:\Software\QwenlakeRegTest') { if (Test-Path -LiteralPath $fixed) { Remove-Item -LiteralPath $fixed -Recurse } }
-    Record "cleanup: user PATH restored exactly, test keys and hives gone" ($restored -and -not (Test-Path -LiteralPath 'HKCU:\Software\MyApp') -and -not (Test-Path -LiteralPath $T) -and -not (Test-Path 'Registry::HKEY_USERS\QwenlakeRegTestHive'))
+    foreach ($fixed in 'HKCU:\Software\MyApp', 'HKCU:\Software\DeeplakeRegTest') { if (Test-Path -LiteralPath $fixed) { Remove-Item -LiteralPath $fixed -Recurse } }
+    Record "cleanup: user PATH restored exactly, test keys and hives gone" ($restored -and -not (Test-Path -LiteralPath 'HKCU:\Software\MyApp') -and -not (Test-Path -LiteralPath $T) -and -not (Test-Path 'Registry::HKEY_USERS\DeeplakeRegTestHive'))
 }
 $okn = ($script:results | Where-Object { $_ }).Count
 Write-Output "checks: $okn ok, $($script:results.Count - $okn) failed   (outputs: $Out)"
