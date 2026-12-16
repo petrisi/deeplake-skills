@@ -649,3 +649,47 @@ expect = "fdm-design"
 [[case]]
 query = "review this bracket design for printability and strength"
 expect = "fdm-design"
+
+# godot
+[[case]]
+query = "make a simple 2D platformer in godot with a jumping player"
+expect = "godot"
+[[case]]
+query = "is godot installed? install godot 4 on this machine"
+expect = "godot"
+[[case]]
+query = "create an isometric game where 2d sprites walk around a 3d world"
+expect = "godot"
+[[case]]
+query = "build a third person 3d character controller with a follow camera in godot"
+expect = "godot"
+[[case]]
+query = "design a main menu with start and options buttons for my godot game, gamepad navigation"
+expect = "godot"
+[[case]]
+query = "my gdscript says Invalid access to property on a null instance"
+expect = "godot"
+[[case]]
+query = "write the player controller in C# for a godot .net project"
+expect = "godot"
+[[case]]
+query = "export my godot game for windows and linux, export templates missing"
+expect = "godot"
+[[case]]
+query = "add a tilemap level with collisions to the game"
+expect = "godot"
+[[case]]
+query = "run gut tests for the gdscript project headless in CI"
+expect = "godot"
+[[case]]
+query = "save game and load game to user:// in my godot project"
+expect = "godot"
+[[case]]
+query = "connect the godot editor to the agent through the godot mcp server"
+expect = "godot"
+[[case]]
+query = "make a small browser game I can play, with a score and levels"
+expect = "godot"
+[[case]]
+query = "model a low poly tree as a glb asset for my game"
+expect = "sculta"
