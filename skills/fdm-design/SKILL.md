@@ -3,7 +3,7 @@ name: fdm-design
 description: Design rules for parts printed on desktop FDM printers (0.4 mm nozzle, PLA/PETG/ABS/ASA/TPU) - print orientation, wall and feature minimums, overhangs and bridges, hole sizes and fits, strength and layer direction, heat-set inserts, nut traps and screws, warping, material heat limits, jigs and battery holders. Use when designing or reviewing any 3D-printable part, enclosure, fixture or bracket, in any CAD tool. Not for slicer settings or printer setup.
 metadata:
   tags: fdm, 3d printing, design for printing, printable, overhang, bridge, support, wall thickness, tolerance, clearance, fit, press fit, heat-set insert, nut trap, teardrop, chamfer, elephant foot, warping, pla, petg, abs, asa, tpu, snap fit, battery holder, jig, fixture
-  version: "1.0"
+  version: "1.1"
   sources: "Prusa KB (modeling-with-3d-printing-in-mind, materials, elephant-foot compensation, warping), Hubs/Protolabs Network design guides (key considerations, FDM, snap-fits, living hinges, threaded fasteners), UltiMaker design for FFF, UZH AMF FDM guideline, JLC3DP design guideline, Unimelb FabLab, UF makerspace tolerances (MK4/XL), CNC Kitchen tests (orientation, layer height, temperature, annealing, inserts datasheet, threaded-insert strength), Hydraraptor polyholes, Hackaday (sacrificial bridges, snap fits), madegooddesigns battery holder generator; checked 2026-12-15"
 ---
 
@@ -35,6 +35,7 @@ Choose the print orientation before detailing anything:
 |---|---|
 | Wall | Multiple of the line width: 0.9 (2 lines) absolute minimum, **1.2 mm** safe minimum, **1.6-2.4 mm** load-bearing; grow with size (JLC3DP: 1.6 at 50 mm, 2.0 at 100 mm, 2.5 at 200 mm) |
 | Webs between holes or pockets | ≥ 1.2 mm, better 2 mm; under ~1 mm they break or print as gaps |
+| Wall or web beveled on both sides | flat top left between the bevels ≥ 0.8 mm: width ≥ 2 × bevel + 0.8; otherwise it ends in a ridge too thin to print |
 | Bosses, snaps, protrusions | ≥ 1.5 mm walls |
 | Pins | ≥ 3 mm diameter; ≥ 5 mm if loaded (thinner pins are perimeters only); fillet the root; metal dowels for precision |
 | Holes | ≥ 2 mm |
@@ -50,6 +51,8 @@ Choose the print orientation before detailing anything:
   still. A ceiling is a bridge: span ≤ 10 mm, or give it a 45° gable/chamfered roof.
 - **Down-facing edges: chamfer 45°, never fillet** (a fillet ends in a near-horizontal overhang).
   Fillets are fine on vertical edges and top edges.
+- **Edge treatments need a purpose:** lead-in, elephant's foot, sharp edges that are handled.
+  Purely decorative ones add modeling effort and thin the walls.
 - **Bottom edge chamfer 0.4-0.6 mm** on parts and mating features: hides elephant's foot.
 - **Horizontal holes: teardrop** (45° pointed roof, the point only adds material above the hole);
   or flat-topped if ≤ 10 mm. Not where the hole must be truly round (bearing seats): print those
@@ -77,7 +80,9 @@ Choose the print orientation before detailing anything:
 
 Guides differ about 2× between tuned printers (0.15-0.3) and generic (0.5). For anything that
 must fit, **design a fit-test coupon** (the same feature at 0.1 / 0.15 / 0.2 / 0.3 / 0.4 mm) and
-let the owner print it, or make the clearance a named parameter.
+make the clearance a named parameter. **When the full part takes hours to print, deliver the coupon
+file with it** and tell the owner to print it first. Name the fit by this table, so that "snug" and
+"sliding" mean the same number to everyone.
 
 ## 5. Strength
 

@@ -3,8 +3,8 @@ name: build123d
 description: Parametric CAD with build123d through the build123d-mcp MCP server - model parts (brackets, cases, enclosures), render views to PNG/SVG, measure, validate, export STL/STEP/3MF; install, upgrade and verify the server. Use for 3D modeling, mechanical parts, 3D-print design, CAD MCP work, or setting up and repairing build123d tooling. Not for slicing or printer control, 2D image editing, or general shell scripting.
 metadata:
   tags: build123d, cad, mcp, opencascade, step, stl, 3d-printing, fit, clearance, tolerance, upgrade, install, uv
-  version: "1.0"
-  sources: "PyPI JSON API (build123d 0.14.0, build123d-mcp 0.3.91, cadquery-ocp-novtk 8.0.1.1.0), build123d-mcp 0.3.91 source (server.py tool definitions, session.py helpers) and --help, github.com/pzfreo/build123d-mcp and github.com/gumyr/build123d releases; checked 2026-12-08"
+  version: "1.1"
+  sources: "PyPI JSON API (build123d 0.14.0, build123d-mcp 0.3.91, cadquery-ocp-novtk 8.0.1.1.0), build123d-mcp 0.3.91 source (server.py tool definitions, session.py helpers) and --help, github.com/pzfreo/build123d-mcp and github.com/gumyr/build123d releases; checked 2026-12-08; fillet and chamfer section: run on build123d 0.13.0 and 0.14.0 (Windows), 2026-12-19"
   requires-bins: uv|pip
   verified-windows: "2026-12-08"
   verified-linux: "2026-12-08"
@@ -90,6 +90,56 @@ Upgrade: `uv tool upgrade build123d-mcp` — upgrade the pinned tool env explici
    returns all successfully executed code as one .py; `execute_file` runs a canonical
    .py in a clean namespace and atomically promotes its result. Keep such a parametric
    .py per project and re-export after edits — it is the real source of truth.
+
+Put code longer than a few lines in a `.py` file and run it with `execute_file`, trials too:
+inline code has to be escaped for both JSON and the shell.
+
+## Fillets and chamfers
+
+"Failed creating a fillet/chamfer" usually means the geometry leaves no room, or the operations
+are in a bad order. Changing the order at random rarely helps; change the construction:
+
+1. **Put rounded corners in the sketch**, not on the solid: `extrude(RectangleRounded(w, h, r), z)`.
+2. **Finish the outer body before cutting** pockets and holes, while its edges are still simple.
+3. **Round pocket corners concentric with the outside:** inner radius = outer radius - wall. A sharp
+   pocket corner inside a rounded one thins the wall there, and bevels from both sides collide.
+4. **Check the room:** bevels on both sides of a wall must leave a flat top. At a sharp inner
+   corner a bevel reaches 1.41 times its length.
+5. **Select edges by what they belong to**, one group per call, re-selected after each operation:
+   `face.outer_wire().edges()`, `face.inner_wires()`.
+6. **Still failing: build the bevel into the cutter.** Cut with a pocket plus a `loft` that flares
+   at the opening. That needs booleans only, no chamfer on the finished part.
+
+Tray with rounded corners, beveled pocket openings and beveled outer edges:
+
+```python
+from build123d import *
+W, H, Z, floor, wall, web, R, n = 97.3, 82.8, 26, 4, 2.4, 2.0, 4.0, 8
+L, S = W - 2*wall, (H - 2*wall - (n-1)*web) / n
+top = lambda p: p.faces().sort_by(Axis.Z)[-1]
+bottom = lambda p: p.faces().sort_by(Axis.Z)[0]
+part = extrude(RectangleRounded(W, H, R), Z)
+part = chamfer(top(part).outer_wire().edges(), 0.8)
+part = chamfer(bottom(part).outer_wire().edges(), 0.5)
+pocket = extrude(RectangleRounded(L, S, R - wall), Z)
+for i in range(n):
+    part -= Pos(0, -H/2 + wall + S/2 + i*(S + web), floor) * pocket
+part = chamfer([e for w in top(part).inner_wires() for e in w.edges()], 0.8)
+assert part.is_valid and len(part.solids()) == 1
+```
+
+The flared cutter for the same pocket (then skip the last chamfer):
+
+```python
+d, c = Z - floor, 0.8
+sk, big = RectangleRounded(L, S, R - wall), RectangleRounded(L + 2*c, S + 2*c, R - wall + c)
+pocket = extrude(sk, d) + loft([Pos(0, 0, d - c) * sk, Pos(0, 0, d) * big])
+```
+
+## Check shapes with numbers
+
+Count and measure with `measure`, `find_holes`, `cross_sections` and `compare`. A rendered image, or
+a description of one, is for presentation: it can miscount repeated features and hide a missing one.
 
 ## Tool map (48 tools as of 2026-12-08, v0.3.91)
 
