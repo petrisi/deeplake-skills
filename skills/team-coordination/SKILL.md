@@ -118,8 +118,10 @@ Never wait with `sleep` loops or repeated `team list` calls.
 
 ## 7. Integrate
 
-1. Read every report. Review the work, not just the summary:
-   - files: open them, check structure and sources;
+1. **Analyze every report carefully before you integrate.** An agent's message is only a pointer to
+   its work, not a substitute for it:
+   - documents: read them in full. If one is too long for that, read its conclusions and caveats,
+     then every section your result relies on;
    - branches: `git log --oneline main..feature/x`, `git diff --stat main..feature/x`, then read the
      changed files.
 2. Ask for fixes with `message` while the agent is still alive; set `notify` again and end your
