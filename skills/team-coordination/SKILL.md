@@ -90,16 +90,18 @@ A task must stand alone: the agent sees nothing of your conversation. Include:
 4. **Facts it needs**: endpoints, versions, decisions already made, links to the contract.
 5. **Priorities**: mark each requirement **must** (the owner asked for it, or other parts
    depend on it) or **nice to have** (your own addition: polish, extras, defaults you chose).
-   The agent may drop or simplify a nice-to-have that proves costly, and says so in its report.
+   Tell the agent: "If a nice-to-have proves costly, ask `primary` before dropping it."
 6. **Verification**: the commands that prove it works (tests, a smoke run, a check against the
    real service), and that it must run them.
    **Acceptance criteria**: what "done" means in the owner's terms (runs on Windows, the
    existing tests pass, answers in under 1 s). Tell the agent to fix a failed criterion, or to ask
    `primary` when the spec itself prevents meeting it, instead of reporting it as "inherent to
    the spec".
-7. **When to ask**: "If something is unclear, if two requirements conflict, or if a must
-   requirement still fails after 2-3 different attempts, ask `primary` with `message` and end
-   your turn; do not keep trying."
+7. **When to ask**: "If something is unclear or two requirements conflict, ask `primary` with
+   `message` and end your turn. If a requirement keeps failing, find out why before trying again,
+   and change the approach rather than the details. If it still cannot be met, message `primary`
+   with the cause, what you tried and what you suggest, and ask whether the requirement can be
+   adjusted. Do not lower it yourself."
 8. **Report**: "When done, report to `primary` with `message`: what you did, the verification
    output, the commit hash (if any). If blocked, ask `primary` and end your turn."
 
