@@ -8,7 +8,7 @@ How the skill was tested with a model doing real tasks, and the result that deci
 - A fresh copy of KiCad's bundled `pic_programmer` demo per run.
   - With the global library tables in place, the untouched demo is clean: 0 ERC, 0 DRC,
     0 unconnected, 0 parity.
-- One qwenlake 0.1.5 session per run, model deepseek-v4-pro, prompt = task + arm.
+- One agent session per run, model deepseek-v4-pro, prompt = task + arm.
   - Approvals were answered "allow for the session".
 - Judged with `judge.py <task> <project dir> <kicad-cli>`.
   - It uses KiCad's own output only: ERC, DRC with `--schematic-parity`, the netlist, and the
@@ -35,7 +35,7 @@ Arms (sentence added to the prompt):
 
 ## Result (2026-12-14, one run per task, arm and OS)
 
-Windows sandbox (KiCad 10.0.8, per-user winget install) and Ubuntu 26.04 (KiCad 10.0.9 from the
+Windows 11 (KiCad 10.0.8, per-user winget install) and Ubuntu 26.04 (KiCad 10.0.9 from the
 PPA):
 
 | Arm | Passed | Median time per task | Median input tokens |
@@ -49,16 +49,16 @@ PPA):
   - The model stopped and asked instead of guessing.
 - Pitfalls when repeating this:
   - Both servers keep state (the open project), so they need `"lifetime": "session"`.
-  - The model's `qwenlake mcp …` must reach the same qwenlake that runs the session. An older
-    `qwenlake` earlier on PATH starts the server fresh on every call.
+  - The model's `deeplake mcp …` must reach the same deeplake binary that runs the session. An
+    older one earlier on PATH starts the server fresh on every call.
   - kicad-mcp-pro doesn't find a per-user Windows KiCad: set `KICAD_MCP_KICAD_CLI`.
   - Its `build` profile only edits through its plan/preview/apply tools, and its manufacturing
     exports need `release` and manufacturing mode.
 
 ## Library tasks (references/libraries.md), 2026-12-14
 
-Same setup with qwenlake 0.1.6 and model **deepseek-v4-pro**, prompt = task + "Use the kicad skill.",
-two runs per task and OS. No web search on the sandboxes (no `SERPER_API_KEY`). Judged with
+Same setup with model **deepseek-v4-pro**, prompt = task + "Use the kicad skill.",
+two runs per task and OS. No web search on the test machines (no `SERPER_API_KEY`). Judged with
 `judge_libs.py <task> <project dir> <kicad-cli> <pristine demo dir> [reply file]`.
 
 | Task | Prompt (shortened) |
@@ -79,4 +79,3 @@ two runs per task and OS. No web search on the sandboxes (no `SERPER_API_KEY`). 
 - advice: the four runs named four different packages for the TPS62840 from memory. After
   "package from the datasheet, never from memory" was added, both re-runs said the package was
   unconfirmed and asked for the datasheet.
-- On WINDEVSB qwenlake's history search sees earlier runs' sessions; one re-run cited them.

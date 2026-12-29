@@ -33,13 +33,13 @@ query = "generate a picture of a cat wearing a hat"
 expect = ""
 [[case]]
 query = "resize all photos in this folder to 1600 pixels and strip exif"
-expect = ""
+expect = "image-processing"
 [[case]]
 query = "record my terminal session as an asciinema cast"
-expect = ""
+expect = "tui-testing"
 [[case]]
 query = "convert this flac album to mp3"
-expect = ""
+expect = "media-processing"
 
 # desktop-ui-automation
 [[case]]
@@ -336,7 +336,7 @@ expect = "windows-registry"
 [[case]]
 query = "which windows 11 version and build is this, ProductName says windows 10"
 expect = "windows-registry"
-# near-misses for windows-registry (other skills, not in this pack yet)
+# near-misses for windows-registry (other skills)
 [[case]]
 query = "install 7-zip and keep it updated with winget"
 expect = ""
@@ -498,7 +498,7 @@ expect = "build123d"
 # near-misses for build123d
 [[case]]
 query = "resize this png and convert it to webp"
-expect = ""
+expect = "image-processing"
 [[case]]
 query = "slice the stl in prusaslicer and send it to the printer"
 expect = ""

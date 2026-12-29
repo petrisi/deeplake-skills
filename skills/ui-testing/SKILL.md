@@ -6,6 +6,7 @@ metadata:
   platforms: linux, windows
   verified-linux: "2026-12-06"
   verified-windows: "no"
+  sources: "Routing only; the sources are in the skills it routes to (playwright, tui-testing, desktop-ui-automation, screen-capture)"
   tags: ui testing, test the ui, interface testing, test plan, test strategy, flaky test, unstable tests, which tool, choose tool, acceptance test, smoke test, report test failures
 ---
 

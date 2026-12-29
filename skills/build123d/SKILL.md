@@ -2,6 +2,7 @@
 name: build123d
 description: Parametric CAD with build123d through the build123d-mcp MCP server - model parts (brackets, cases, enclosures), render views to PNG/SVG, measure, validate, export STL/STEP/3MF; install, upgrade and verify the server. Use for 3D modeling, mechanical parts, 3D-print design, CAD MCP work, or setting up and repairing build123d tooling. Not for slicing or printer control, 2D image editing, or general shell scripting.
 metadata:
+  platforms: linux, windows
   tags: build123d, cad, mcp, opencascade, step, stl, 3d-printing, fit, clearance, tolerance, upgrade, install, uv
   version: "1.1"
   sources: "PyPI JSON API (build123d 0.14.0, build123d-mcp 0.3.91, cadquery-ocp-novtk 8.0.1.1.0), build123d-mcp 0.3.91 source (server.py tool definitions, session.py helpers) and --help, github.com/pzfreo/build123d-mcp and github.com/gumyr/build123d releases; checked 2026-12-08; fillet and chamfer section: run on build123d 0.13.0 and 0.14.0 (Windows), 2026-12-19"

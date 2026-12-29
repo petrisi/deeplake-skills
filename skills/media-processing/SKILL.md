@@ -1,6 +1,6 @@
 ---
 name: media-processing
-description: Convert, shrink, trim, join and fix video and audio files with ffmpeg and ffprobe - make videos play everywhere (H.264/AAC MP4), cut accurately, join clips that don't match, extract or replace audio, keep all audio and subtitle tracks, fix audio that is too quiet or loud (podcast/EBU R128 loudness normalisation), make GIF/WebP/MP4 animations, thumbnails and contact sheets, add or burn in subtitles, fix rotation and variable frame rate, convert iPhone HDR to SDR, and use GPU encoding (VA-API, QSV, NVENC). Not for downloading media, editing photos (image-processing), organising photo/video libraries by date (photo-organization), or transcribing speech (speech-audio).
+description: Convert, shrink, trim, join and fix video and audio files with ffmpeg and ffprobe - make videos play everywhere (H.264/AAC MP4), cut accurately, join clips that don't match, extract or replace audio, keep all audio and subtitle tracks, fix audio that is too quiet or loud (podcast/EBU R128 loudness normalisation), make GIF/WebP/MP4 animations, thumbnails and contact sheets, add or burn in subtitles, fix rotation and variable frame rate, convert iPhone HDR to SDR, and use GPU encoding (VA-API, QSV, NVENC). Not for downloading media, editing photos (image-processing), or organising photo/video libraries by date (photo-organization).
 compatibility: ffmpeg 6+ (8.0 tested); ffprobe; optional mediainfo, VA-API drivers for GPU encoding.
 metadata:
   platforms: linux, windows

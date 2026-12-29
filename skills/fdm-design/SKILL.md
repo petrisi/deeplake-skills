@@ -2,6 +2,7 @@
 name: fdm-design
 description: Design rules for parts printed on desktop FDM printers (0.4 mm nozzle, PLA/PETG/ABS/ASA/TPU) - print orientation, wall and feature minimums, overhangs and bridges, hole sizes and fits, strength and layer direction, heat-set inserts, nut traps and screws, warping, material heat limits, jigs and battery holders. Use when designing or reviewing any 3D-printable part, enclosure, fixture or bracket, in any CAD tool. Not for slicer settings or printer setup.
 metadata:
+  platforms: linux, windows
   tags: fdm, 3d printing, design for printing, printable, overhang, bridge, support, wall thickness, tolerance, clearance, fit, press fit, heat-set insert, nut trap, teardrop, chamfer, elephant foot, warping, pla, petg, abs, asa, tpu, snap fit, battery holder, jig, fixture
   version: "1.1"
   sources: "Prusa KB (modeling-with-3d-printing-in-mind, materials, elephant-foot compensation, warping), Hubs/Protolabs Network design guides (key considerations, FDM, snap-fits, living hinges, threaded fasteners), UltiMaker design for FFF, UZH AMF FDM guideline, JLC3DP design guideline, Unimelb FabLab, UF makerspace tolerances (MK4/XL), CNC Kitchen tests (orientation, layer height, temperature, annealing, inserts datasheet, threaded-insert strength), Hydraraptor polyholes, Hackaday (sacrificial bridges, snap fits), madegooddesigns battery holder generator; checked 2026-12-15"

@@ -16,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SKILL = HERE.parents[1] / "skills" / "linux-desktop"
-IMAGE = "ql-kde-test"
+IMAGE = "deeplake-test-kde"
 results = []
 
 

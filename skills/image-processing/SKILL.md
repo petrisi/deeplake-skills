@@ -1,6 +1,6 @@
 ---
 name: image-processing
-description: Change images with command-line tools - resize, convert formats (PNG, JPEG, WebP, AVIF, HEIC, ICO, SVG), crop and trim, rotate, compose (side-by-side, contact sheets, watermarks, text), fix transparency and colour, optimise file size for the web, and batch-process folders without touching the originals. Covers post-processing generated images, game assets (sprite sheets, pixel art, atlases), icons and favicons, and improving photographs. ImageMagick 7, libvips, jpegoptim/pngquant/cwebp/avifenc, rsvg-convert, Pillow. Not for sorting photo collections by date, metadata or duplicates (photo-organization), screenshots (screen-capture), or generating new images (image-generation).
+description: Change images with command-line tools - resize, convert formats (PNG, JPEG, WebP, AVIF, HEIC, ICO, SVG), crop and trim, rotate, compose (side-by-side, contact sheets, watermarks, text), fix transparency and colour, optimise file size for the web, and batch-process folders without touching the originals. Covers post-processing generated images, game assets (sprite sheets, pixel art, atlases), icons and favicons, and improving photographs. ImageMagick 7, libvips, jpegoptim/pngquant/cwebp/avifenc, rsvg-convert, Pillow. Not for sorting photo collections by date, metadata or duplicates (photo-organization), or screenshots (screen-capture).
 compatibility: ImageMagick 7 (magick) recommended; libvips for very large images or big batches; Pillow as a fallback.
 metadata:
   platforms: linux, windows

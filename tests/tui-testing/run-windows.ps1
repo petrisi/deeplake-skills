@@ -61,7 +61,7 @@ Record 'pexpect PopenSpawn answers a line-based prompt' ($o -match 'prompt answe
 
 if (Get-Command deeplake -ErrorAction Ignore) {
     Write-Output '== a ratatui full-screen app: deeplake --mock'
-    $S = 'ql-mock'
+    $S = 'dl-mock'
     & $tt --session $S run --cols 100 --rows 30 -- deeplake --mock --no-save 2>&1 | Out-Null
     & $tt --session $S expect text 'Welcome to deeplake' --timeout 30000 2>&1 | Out-Null; $a = $LASTEXITCODE
     & $tt --session $S submit 'please run the shell' 2>&1 | Out-Null
